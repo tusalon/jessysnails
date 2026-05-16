@@ -1,0 +1,15 @@
+Hola Jessy´s Nails, ya tu app de reservas está lista.
+
+Puedes entrar desde este enlace:
+https://tusalon.github.io/jessysnails/
+
+Panel de administración:
+https://tusalon.github.io/jessysnails/admin.html
+
+Datos de acceso:
+Teléfono: 54243153
+Contraseña: jes2026
+
+Desde el panel puedes revisar reservas, crear y editar servicios, organizar categorías, configurar horarios, gestionar profesionales y administrar tus clientes.
+
+Recomendación: guarda el enlace y prueba crear una reserva de ejemplo para confirmar que todo quedó como quieres.
