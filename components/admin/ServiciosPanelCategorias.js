@@ -20,6 +20,10 @@ function categoriaIcono(categoria) {
     return categoria?.icono || '⭐';
 }
 
+function formatearListaHorasAdmin(horas = []) {
+    return horas.map(hora => window.formatTo12Hour ? window.formatTo12Hour(hora) : hora).join(', ');
+}
+
 function categoriaCoincideServicio(categoria, valorNormalizado) {
     if (!categoria || !valorNormalizado) return false;
     return [categoriaId(categoria), categoria.id, categoria.slug, categoriaNombre(categoria)]
@@ -131,8 +135,15 @@ function ServiciosPanel() {
     };
 
     const guardarServicio = async (servicio) => {
-        if (editando) await window.salonServicios.actualizar(editando.id, servicio);
-        else await window.salonServicios.crear(servicio);
+        const resultado = editando
+            ? await window.salonServicios.actualizar(editando.id, servicio)
+            : await window.salonServicios.crear(servicio);
+
+        if (!resultado) {
+            alert('No se pudo guardar el servicio. Revisa la consola para ver el detalle de Supabase.');
+            return;
+        }
+
         setMostrarForm(false);
         setEditando(null);
         await cargarDatos();
@@ -145,6 +156,7 @@ function ServiciosPanel() {
             duracion: servicio.duracion,
             precio: servicio.precio,
             descripcion: servicio.descripcion || '',
+            imagen: servicio.imagen || null,
             horarios_permitidos: servicio.horarios_permitidos || []
         });
         await cargarDatos();
@@ -264,7 +276,15 @@ function ServiciosPanel() {
                         return (
                             <div key={servicio.id} className={`bg-white border rounded-xl p-4 shadow-sm transition hover:shadow-md ${servicio.activo === false ? 'opacity-60 border-gray-200 bg-gray-50' : 'border-gray-100'}`}>
                                 <div className="flex items-start justify-between gap-3">
-                                    <div className="min-w-0">
+                                    {servicio.imagen && (
+                                        <img
+                                            src={servicio.imagen}
+                                            alt={servicio.nombre}
+                                            className="h-20 w-20 rounded-lg object-cover border border-gray-100 shrink-0"
+                                            loading="lazy"
+                                        />
+                                    )}
+                                    <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-2 flex-wrap">
                                             <span className="text-2xl">{categoriaIcono(categoria)}</span>
                                             <h3 className="font-bold text-gray-900 text-lg truncate">{servicio.nombre}</h3>
@@ -278,7 +298,7 @@ function ServiciosPanel() {
                                             </button>
                                         </div>
                                         {servicio.descripcion && <p className="text-sm text-gray-500 mt-3 line-clamp-2">{servicio.descripcion}</p>}
-                                        {servicio.horarios_permitidos?.length > 0 && <p className="text-xs text-pink-600 mt-3">🕐 Horarios permitidos: {servicio.horarios_permitidos.join(', ')}</p>}
+                                        {servicio.horarios_permitidos?.length > 0 && <p className="text-xs text-pink-600 mt-3">🕐 Horarios permitidos: {formatearListaHorasAdmin(servicio.horarios_permitidos)}</p>}
                                     </div>
                                     <div className="flex gap-1 shrink-0">
                                         <button onClick={() => setServicioParaAsignar(servicio)} className="w-9 h-9 rounded-lg hover:bg-purple-50 text-purple-600" title="Asignar profesionales">👥</button>
@@ -432,7 +452,7 @@ function ServicioFormCategorias({ servicio, categorias, onGuardar, onCancelar })
         const duracion = parseInt(form.duracion, 10);
         const precio = parseFloat(form.precio);
         if (!form.nombre.trim()) return alert('El nombre del servicio es obligatorio');
-        if (isNaN(duracion) || duracion < 15) return alert('La duración debe ser al menos 15 minutos');
+        if (isNaN(duracion) || duracion < 3) return alert('La duración debe ser al menos 3 minutos');
         if (isNaN(precio) || precio < 0) return alert('El precio debe ser válido');
 
         let horarios = [];

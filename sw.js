@@ -1,6 +1,6 @@
 // sw.js - Service Worker para Jessy´s Nails
 
-const CACHE_NAME = 'jessysnails-v1';
+const CACHE_NAME = 'jessysnails-v47';
 const urlsToCache = [
   '/jessysnails/',
   '/jessysnails/index.html',
@@ -17,7 +17,14 @@ const urlsToCache = [
   '/jessysnails/icons/icon-152x152.png',
   '/jessysnails/icons/icon-192x192.png',
   '/jessysnails/icons/icon-384x384.png',
-  '/jessysnails/icons/icon-512x512.png'
+  '/jessysnails/icons/icon-512x512.png',
+  '/jessysnails/vendor/react.production.min.js',
+  '/jessysnails/vendor/react-dom.production.min.js',
+  '/jessysnails/vendor/babel.min.js',
+  '/jessysnails/vendor/bcrypt.min.js',
+  '/jessysnails/vendor/tailwind-browser.js',
+  '/jessysnails/vendor/lucide/lucide.css',
+  '/jessysnails/vendor/lucide/lucide.woff2'
 ];
 
 // ============================================
